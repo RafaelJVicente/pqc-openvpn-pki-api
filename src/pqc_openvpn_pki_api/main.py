@@ -1,7 +1,12 @@
 from fastapi import FastAPI
 
 from pqc_openvpn_pki_api.config import Settings
-from pqc_openvpn_pki_api.interfaces.rest.router import router
+from pqc_openvpn_pki_api.interfaces.rest.router import (
+    router as rest_router,
+)
+from pqc_openvpn_pki_api.interfaces.web.router import (
+    router as web_router,
+)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -20,6 +25,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.state.settings = settings
 
-    app.include_router(router)
+    app.include_router(rest_router)
+
+    if development:
+        app.include_router(web_router)
 
     return app

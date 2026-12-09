@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi>=0.165.0",
+    "fastapi==0.166.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
     "uvicorn[standard]>=0.55.0",
@@ -23,11 +23,13 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "bandit>=1.9.4",
+    "bandit[toml]>=1.9.4",
     "coverage>=7.18.0",
     "httpx>=0.29.0",
     "mypy>=2.4.1",
     "pip-audit>=2.10.1",
+    "pre-commit>=4.4",
+    "pre-commit-hooks>=6.0.0",
     "ruff>=0.17.6",
 ]
 
@@ -35,6 +37,8 @@ dev = [
 target-version = "py314"
 line-length = 100
 src = ["src", "tests"]
+cache-dir = "build/ruff"
+extend-exclude = ["build"]
 
 [tool.ruff.lint]
 select = [
@@ -56,14 +60,22 @@ python_version = "3.14"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "tests"]
+cache_dir = "build/mypy"
 
 [tool.coverage.run]
 branch = true
 source = ["pqc_openvpn_pki_api"]
+data_file = "build/coverage/.coverage"
 
 [tool.coverage.report]
 show_missing = true
 fail_under = 80
 
+[tool.coverage.html]
+directory = "build/coverage/html"
+
+[tool.coverage.xml]
+output = "build/coverage/coverage.xml"
+
 [tool.bandit]
-exclude_dirs = ["tests"]
+exclude_dirs = ["tests", "build", ".venv"]
