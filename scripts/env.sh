@@ -5,7 +5,6 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Project directories
 export PROJECT_ROOT
-export UV_ENV_FILE=.env
 export BUILD_DIR="$PROJECT_ROOT/build"
 
 # Python runtime
