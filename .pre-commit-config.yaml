@@ -75,7 +75,7 @@ repos:
 
       - id: bandit
         name: Security static analysis
-        entry: uv run --locked bandit -c pyproject.toml -r src
+        entry: uv run --locked bandit -c pyproject.toml -r src scripts
         language: unsupported
         pass_filenames: false
         types: [python]
