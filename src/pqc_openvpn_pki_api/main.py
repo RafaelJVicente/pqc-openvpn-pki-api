@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from pqc_openvpn_pki_api import __version__
 from pqc_openvpn_pki_api.config import Settings
 from pqc_openvpn_pki_api.interfaces.rest.router import (
     router as rest_router,
@@ -16,7 +17,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(
         title=settings.app_name,
-        version="0.1.0",
+        version=__version__,
         debug=settings.debug and development,
         docs_url="/docs" if development else None,
         redoc_url="/redoc" if development else None,
