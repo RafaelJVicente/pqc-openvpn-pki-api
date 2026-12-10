@@ -7,6 +7,8 @@
 ![OpenVPN](https://img.shields.io/badge/OpenVPN-Community%20Edition-EA7E20?logo=openvpn&logoColor=white)
 ![PQC](https://img.shields.io/badge/Security-Post--Quantum-7057FF)
 ![Status](https://img.shields.io/badge/Status-Under%20Development-yellow)
+![CI](https://github.com/RafaelJVicente/pqc-openvpn-pki-api/actions/workflows/ci.yml/badge.svg?branch=main)
+![Release](https://img.shields.io/github/v/release/RafaelJVicente/pqc-openvpn-pki-api?include_prereleases)
 ![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)
 
 A REST API broker for managing Post-Quantum Cryptography (PQC) Public Key Infrastructure (PKI) and OpenVPN deployments.
@@ -30,9 +32,9 @@ The application is designed as a lightweight control plane for OpenVPN Community
 - [x] Unit testing and code quality infrastructure.
 - [x] Pre-commit and pre-push quality gates.
 - [x] Centralized development artifacts and reusable scripts.
-- [ ] GitHub Actions CI pipeline and package validation.
-- [ ] Automated dependency vulnerability analysis in CI.
-- [ ] Branch protection and initial release.
+- [x] GitHub Actions CI pipeline and package validation.
+- [x] Automated dependency vulnerability analysis in CI.
+- [x] Branch protection and initial release.
 
 ### PQC PKI Management — v0.2.0
 
