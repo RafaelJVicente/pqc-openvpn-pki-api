@@ -34,6 +34,18 @@ fix() {
     run uv run --locked ruff format .
 }
 
+package() {
+    rm -rf "$PROJECT_ROOT/dist"
+
+    run uv build
+    run uv run --no-project python scripts/check_package.py
+}
+
+update() {
+    run uv lock --upgrade
+    run uv sync --locked --dev
+}
+
 install_hooks() {
     run uv run --locked pre-commit validate-config
     run uv run --locked pre-commit install
@@ -50,6 +62,8 @@ Commands:
   coverage    Run tests and generate coverage report
   audit       Audit dependencies for vulnerabilities
   fix         Automatically fix linting and formatting
+  package     Build and validate distribution packages
+  update      Upgrade dependencies respecting the cooldown
   install     Install Git hooks
   all         Run pre-commit, coverage and dependency audit
   help        Display this help message
@@ -75,6 +89,12 @@ case "${1:-check}" in
     fix)
         fix
         ;;
+    package)
+        package
+        ;;
+    update)
+        update
+        ;;
     install)
         install_hooks
         ;;
@@ -82,6 +102,7 @@ case "${1:-check}" in
         pre_commit
         coverage
         audit
+        package
         ;;
     help|-h|--help)
         usage
